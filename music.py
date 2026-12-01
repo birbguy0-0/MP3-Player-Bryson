@@ -14,17 +14,36 @@ def limbo_click():
 
     img = Image.open("limboimage.jpg")
     img = img.resize((400, 250))
-    limbo_img = ImageTk.PhotoImage(img)
+    pic = ImageTk.PhotoImage(img)
 
-    img_store = tk.Label(window, image=limbo_img, bg="white")
+    img_store = tk.Label(window, image=pic, bg="white")
     img_store.pack(fill="both", expand="True")
-    img_store.image = limbo_img
+    img_store.image = pic
 
     limbobutton = tk.Frame(window)
     limbobutton.pack(pady=10)
 
     tk.Button(limbobutton, text="Play", command=play).pack(side="left", padx=5)
     tk.Button(limbobutton, text="Pause", command=pause).pack(side="left", padx=5)
+
+def jumper_click():
+    pygame.mixer.music.load("jumper.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(100)
+
+    img = Image.open("Jumper.webp")
+    img = img.resize((400, 250))
+    pic = ImageTk.PhotoImage(img)
+
+    img_store = tk.Label(window, image=pic, bg="white")
+    img_store.pack(fill="both", expand="True")
+    img_store.image = pic
+
+    jumperbutton = tk.Frame(window)
+    jumperbutton.pack(pady=10)
+
+    tk.Button(jumperbutton, text="Play", command=play).pack(side="left", padx=5)
+    tk.Button(jumperbutton, text="Pause", command=pause).pack(side="left", padx=5)
 
 def play():
     pygame.mixer.music.unpause()
@@ -34,7 +53,8 @@ def pause():
 songlist = tk.Frame(window)
 songlist.pack(pady=10)
 
-tk.Button(songlist, text="Limbo - Geometry Dash", command=limbo_click).pack(side="top", padx=5)
+tk.Button(songlist, text="Limbo - Geometry Dash", command=limbo_click).pack(side="left", padx=5)
+tk.Button(songlist, text="Jumper - Geometry Dash", command=jumper_click).pack(side="left", padx=5)
 
 tk.Label(window, bg="white")
 

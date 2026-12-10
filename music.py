@@ -32,6 +32,17 @@ def jumper_click():
     img_store.config(image=pic)
     img_store.image = pic
 
+def tidal_click():
+    pygame.mixer.music.load("tidalwave.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(100)
+
+    img = Image.open("tidalimg.jpg")
+    img = img.resize((400, 250))
+    pic = ImageTk.PhotoImage(img)
+    img_store.config(image=pic)
+    img_store.image = pic
+
 def play():
     pygame.mixer.music.unpause()
 def pause():
@@ -45,6 +56,8 @@ button.pack(pady=10)
 
 tk.Button(songlist, text="Limbo - Geometry Dash", command=limbo_click).pack(side="top", padx=5)
 tk.Button(songlist, text="Jumper - Geometry Dash", command=jumper_click).pack(side="top", padx=5)
+tk.Button(songlist, text="Tidal Wave - Geometry Dash", command=tidal_click).pack(side="top", padx=5)
+
 
 tk.Button(button, text="Play", command=play).pack(side="left", padx=5)
 tk.Button(button, text="Pause", command=pause).pack(side="left", padx=5)

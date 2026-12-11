@@ -56,7 +56,7 @@ button.pack(pady=10)
 
 tk.Button(songlist, text="Limbo - Geometry Dash", command=limbo_click).pack(side="top", padx=5)
 tk.Button(songlist, text="Jumper - Geometry Dash", command=jumper_click).pack(side="top", padx=5)
-tk.Button(songlist, text="Tidal Wave - Geometry Dash", command=tidal_click).pack(side="top", padx=5)
+tk.Button(songlist, text="Tidal Wave - Geometry Dash", command=tidal_click).pack(side="top", padx=5) 
 
 
 tk.Button(button, text="Play", command=play).pack(side="left", padx=5)
